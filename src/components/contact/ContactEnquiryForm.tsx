@@ -36,7 +36,49 @@ import {
 
 export { ENQUIRY_CATEGORIES, type EnquiryCategory, type EnquiryFormValues };
 
-type FormStatus = "idle" | "submitting" | "sent" | "error";
+type SubmissionState =
+  | { status: "idle" }
+  | { status: "submitting" }
+  | { status: "sent"; acknowledgementSent: boolean }
+  | { status: "error"; message: string };
+
+type CopyStatus = "idle" | "copied";
+
+function useTimedCopyStatus(durationMs = 2500) {
+  const [status, setStatus] = useState<CopyStatus>("idle");
+  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const clearTimer = () => {
+    if (timerRef.current) {
+      clearTimeout(timerRef.current);
+      timerRef.current = null;
+    }
+  };
+
+  useEffect(() => clearTimer, []);
+
+  async function copy(text: string) {
+    try {
+      await navigator.clipboard.writeText(text);
+      clearTimer();
+      setStatus("copied");
+      timerRef.current = setTimeout(() => {
+        setStatus("idle");
+        timerRef.current = null;
+      }, durationMs);
+    } catch {
+      clearTimer();
+      setStatus("idle");
+    }
+  }
+
+  function reset() {
+    clearTimer();
+    setStatus("idle");
+  }
+
+  return { isCopied: status === "copied", copy, reset };
+}
 
 interface ContactApiResponse {
   ok?: boolean;
@@ -60,24 +102,15 @@ export function ContactEnquiryForm() {
   const [touched, setTouched] = useState<
     Partial<Record<EnquiryFieldName, boolean>>
   >({});
-  const [status, setStatus] = useState<FormStatus>("idle");
-  const [submitError, setSubmitError] = useState<string | null>(null);
-  const [acknowledgementSent, setAcknowledgementSent] = useState(false);
-  const [copiedEmail, setCopiedEmail] = useState(false);
-  const [copiedMessage, setCopiedMessage] = useState(false);
+  const [submission, setSubmission] = useState<SubmissionState>({
+    status: "idle",
+  });
+  const emailCopy = useTimedCopyStatus();
+  const messageCopy = useTimedCopyStatus();
 
   const formRef = useRef<HTMLFormElement>(null);
-  const emailTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const messageTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  useEffect(() => {
-    return () => {
-      if (emailTimerRef.current) clearTimeout(emailTimerRef.current);
-      if (messageTimerRef.current) clearTimeout(messageTimerRef.current);
-    };
-  }, []);
-
-  const isSubmitting = status === "submitting";
+  const isSubmitting = submission.status === "submitting";
 
   const inputBaseClass =
     "mt-2 block w-full rounded-xl border bg-[#f4f8fe] px-4 py-3 text-sm text-[#0d2140] placeholder:text-[#4b6a99]/80 transition-all duration-200 focus:bg-white focus:outline-none focus:ring-4 sm:text-[15px]";
@@ -96,9 +129,8 @@ export function ContactEnquiryForm() {
     const updated = { ...values, [field]: nextValue };
     setValues(updated);
 
-    if (status === "error") {
-      setStatus("idle");
-      setSubmitError(null);
+    if (submission.status === "error") {
+      setSubmission({ status: "idle" });
     }
 
     if (touched[field] || errors[field]) {
@@ -113,33 +145,13 @@ export function ContactEnquiryForm() {
     setErrors((prev) => ({ ...prev, [field]: nextErrors[field] }));
   }
 
-  async function handleCopyEmail() {
-    try {
-      await navigator.clipboard.writeText(correspondenceEmail);
-      if (emailTimerRef.current) clearTimeout(emailTimerRef.current);
-      setCopiedEmail(true);
-      emailTimerRef.current = setTimeout(() => {
-        setCopiedEmail(false);
-        emailTimerRef.current = null;
-      }, 2500);
-    } catch {
-      setCopiedEmail(false);
-    }
+  function handleCopyEmail() {
+    return emailCopy.copy(correspondenceEmail);
   }
 
-  async function handleCopyMessage() {
-    try {
-      const fullDraft = `To: ${correspondenceEmail}\nSubject: [${values.category || "General Enquiry"}] ${values.subject.trim()}\n\n${buildFormattedBody(values)}`;
-      await navigator.clipboard.writeText(fullDraft);
-      if (messageTimerRef.current) clearTimeout(messageTimerRef.current);
-      setCopiedMessage(true);
-      messageTimerRef.current = setTimeout(() => {
-        setCopiedMessage(false);
-        messageTimerRef.current = null;
-      }, 2500);
-    } catch {
-      setCopiedMessage(false);
-    }
+  function handleCopyMessage() {
+    const fullDraft = `To: ${correspondenceEmail}\nSubject: [${values.category || "General Enquiry"}] ${values.subject.trim()}\n\n${buildFormattedBody(values)}`;
+    return messageCopy.copy(fullDraft);
   }
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -176,8 +188,7 @@ export function ContactEnquiryForm() {
       return;
     }
 
-    setStatus("submitting");
-    setSubmitError(null);
+    setSubmission({ status: "submitting" });
 
     try {
       const response = await fetch("/api/contact", {
@@ -199,8 +210,10 @@ export function ContactEnquiryForm() {
       }
 
       if (response.ok && payload?.ok === true) {
-        setAcknowledgementSent(Boolean(payload.acknowledgementSent));
-        setStatus("sent");
+        setSubmission({
+          status: "sent",
+          acknowledgementSent: Boolean(payload.acknowledgementSent),
+        });
         return;
       }
 
@@ -216,16 +229,18 @@ export function ContactEnquiryForm() {
         }
       }
 
-      setStatus("error");
-      setSubmitError(
-        payload?.error ||
-          "We could not send your message right now. Please try again or use your email app below."
-      );
+      setSubmission({
+        status: "error",
+        message:
+          payload?.error ||
+          "We could not send your message right now. Please try again or use your email app below.",
+      });
     } catch {
-      setStatus("error");
-      setSubmitError(
-        "Unable to reach the server right now. Please check your connection or use your email app below."
-      );
+      setSubmission({
+        status: "error",
+        message:
+          "Unable to reach the server right now. Please check your connection or use your email app below.",
+      });
     }
   }
 
@@ -234,11 +249,9 @@ export function ContactEnquiryForm() {
     setContactTrap("");
     setErrors({});
     setTouched({});
-    setStatus("idle");
-    setSubmitError(null);
-    setAcknowledgementSent(false);
-    setCopiedEmail(false);
-    setCopiedMessage(false);
+    setSubmission({ status: "idle" });
+    emailCopy.reset();
+    messageCopy.reset();
   }
 
   return (
@@ -284,7 +297,7 @@ export function ContactEnquiryForm() {
 
       <div className="mt-6">
         <AnimatePresence mode="wait">
-          {status === "sent" ? (
+          {submission.status === "sent" ? (
             <motion.div
               key="sent-state"
               role="status"
@@ -305,7 +318,7 @@ export function ContactEnquiryForm() {
                     Thank you, {values.fullName.trim()}.
                   </h3>
                   <p className="mt-2 text-sm leading-relaxed text-[#1a3560] sm:text-base">
-                    {acknowledgementSent ? (
+                    {submission.acknowledgementSent ? (
                       <>
                         Your message has been delivered to Santosh Arora Trust,
                         and a confirmation email has been sent to{" "}
@@ -617,7 +630,7 @@ export function ContactEnquiryForm() {
                 </MotionStaggerItem>
 
                 {/* Delivery Error State + Preserved Mailto Fallback */}
-                {status === "error" && submitError ? (
+                {submission.status === "error" ? (
                   <div
                     role="alert"
                     aria-live="assertive"
@@ -633,7 +646,7 @@ export function ContactEnquiryForm() {
                           Message could not be sent automatically
                         </p>
                         <p className="mt-1 text-xs leading-relaxed text-[#1a3560] sm:text-sm">
-                          {submitError}
+                          {submission.message}
                         </p>
 
                         <div className="mt-4 flex flex-wrap items-center gap-2.5">
@@ -650,7 +663,7 @@ export function ContactEnquiryForm() {
                             onClick={handleCopyMessage}
                             className="inline-flex h-10 cursor-pointer items-center gap-2 rounded-full bg-white px-4 text-xs font-medium text-[#0d2140] ring-1 ring-[#77a2e2]/50 transition-colors hover:bg-[#f4f8fe] sm:text-sm"
                           >
-                            {copiedMessage ? (
+                            {messageCopy.isCopied ? (
                               <>
                                 <Check
                                   className="h-4 w-4 text-[#184385]"
@@ -674,7 +687,7 @@ export function ContactEnquiryForm() {
                             onClick={handleCopyEmail}
                             className="inline-flex h-10 cursor-pointer items-center gap-2 rounded-full bg-white px-4 text-xs font-medium text-[#0d2140] ring-1 ring-[#77a2e2]/50 transition-colors hover:bg-[#f4f8fe] sm:text-sm"
                           >
-                            {copiedEmail ? (
+                            {emailCopy.isCopied ? (
                               <>
                                 <Check
                                   className="h-4 w-4 text-[#184385]"

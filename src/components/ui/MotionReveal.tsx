@@ -44,23 +44,21 @@ export function useViewportFlags() {
  * - Resets to `hidden` ONLY after the entire element has completely left the viewport,
  *   preventing flicker or disappearing while still readable, and replaying on every revisit.
  */
+export type RevealPhase = "hidden" | "visible";
+
 export function useReplayInView(
   ref: React.RefObject<HTMLElement | null>,
   replay: boolean,
   initialVisible = false
 ) {
   const prefersReduced = useSafeReducedMotion();
-  const [visible, setVisible] = useState(initialVisible);
-  const visibleRef = useRef(initialVisible);
+  const [phase, setPhase] = useState<RevealPhase>(
+    initialVisible ? "visible" : "hidden"
+  );
 
   useEffect(() => {
     const el = ref.current;
-    if (!el) return;
-
-    if (prefersReduced) {
-      visibleRef.current = true;
-      return;
-    }
+    if (!el || prefersReduced) return;
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -74,10 +72,7 @@ export function useReplayInView(
           );
 
           if (replay && !entry.isIntersecting && visiblePx === 0) {
-            if (visibleRef.current) {
-              visibleRef.current = false;
-              setVisible(false);
-            }
+            setPhase((prev) => (prev === "hidden" ? prev : "hidden"));
             return;
           }
 
@@ -85,10 +80,7 @@ export function useReplayInView(
             entry.isIntersecting &&
             (visiblePx >= 44 || entry.intersectionRatio >= 0.08)
           ) {
-            if (!visibleRef.current) {
-              visibleRef.current = true;
-              setVisible(true);
-            }
+            setPhase((prev) => (prev === "visible" ? prev : "visible"));
           }
         }
       },
@@ -99,7 +91,7 @@ export function useReplayInView(
     return () => observer.disconnect();
   }, [ref, replay, prefersReduced]);
 
-  return { isVisible: prefersReduced ? true : visible, prefersReduced };
+  return { isVisible: prefersReduced || phase === "visible", prefersReduced };
 }
 
 interface MotionRevealProps {

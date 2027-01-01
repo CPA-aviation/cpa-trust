@@ -7,6 +7,7 @@ import {
   parseAutoReplyFlag,
   readSmtpConfig,
   sanitizeHeaderValue,
+  sendContactEmails,
   SmtpConfigurationError,
   type SmtpConfig,
   type SmtpTransportLike,
@@ -339,4 +340,40 @@ test("in-memory rate limiter enforces per-IP limits cleanly", async () => {
   assert.equal(r2.allowed, true);
   assert.equal(r3.allowed, false);
   assert.ok(r3.retryAfterSeconds >= 1);
+});
+
+test("sendContactEmails reports explicit acknowledgement states (sent, failed, skipped)", async () => {
+  const enquiry = {
+    fullName: VALID_ENQUIRY.fullName,
+    email: VALID_ENQUIRY.email,
+    organisation: VALID_ENQUIRY.organisation,
+    category: "Education & Literacy" as const,
+    subject: VALID_ENQUIRY.subject,
+    message: VALID_ENQUIRY.message,
+  };
+
+  const sent = await sendContactEmails(enquiry, {
+    config: MOCK_CONFIG,
+    transport: { async sendMail(o) { return { accepted: [String(o.to)], messageId: "m1" }; } },
+  });
+  assert.equal(sent.acknowledgement, "sent");
+
+  const skipped = await sendContactEmails(enquiry, {
+    config: { ...MOCK_CONFIG, sendAutoReply: false },
+    transport: { async sendMail(o) { return { accepted: [String(o.to)], messageId: "m2" }; } },
+  });
+  assert.equal(skipped.acknowledgement, "skipped");
+
+  let calls = 0;
+  const failed = await sendContactEmails(enquiry, {
+    config: MOCK_CONFIG,
+    transport: {
+      async sendMail(o) {
+        calls += 1;
+        if (calls === 1) return { accepted: [String(o.to)], messageId: "m3" };
+        throw new Error("ack bounce");
+      },
+    },
+  });
+  assert.equal(failed.acknowledgement, "failed");
 });

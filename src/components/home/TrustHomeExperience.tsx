@@ -160,9 +160,9 @@ export function TrustHomeExperience() {
                 </h2>
               </TextReveal>
               <p className="mt-4 text-lg leading-relaxed text-text-secondary">
-                These come straight from the goals in our Trust Deed. We have
-                not started work on the ground yet. We are planning each one
-                carefully.
+                These come straight from the goals in our Trust Deed. Alongside
+                our financial support for Gau Seva, we are carefully planning
+                each of our direct on-ground programmes.
               </p>
             </MotionReveal>
             <MotionReveal variant="fromRight" delay={0.1}>

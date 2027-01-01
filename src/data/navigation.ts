@@ -3,6 +3,7 @@ export interface NavItem {
   href: string;
   description: string;
   external?: boolean;
+  children?: readonly NavItem[];
 }
 
 /**
@@ -27,7 +28,24 @@ export const SITE_ROUTES: readonly NavItem[] = [
   {
     label: "Initiatives",
     href: "/initiatives",
-    description: "Work we are planning to start.",
+    description: "Active support and planned charitable programmes.",
+    children: [
+      {
+        label: "Gau Seva",
+        href: "/gau-seva",
+        description: "Financial support for Shri Mataji Gaushala, Barsana.",
+      },
+      {
+        label: "Flood Relief",
+        href: "/flood-relief",
+        description: "Emergency flood relief and community support.",
+      },
+      {
+        label: "Planned Initiatives",
+        href: "/initiatives",
+        description: "Upcoming programmes planned under our Trust Deed.",
+      },
+    ],
   },
   {
     label: "Governance",
@@ -38,6 +56,11 @@ export const SITE_ROUTES: readonly NavItem[] = [
     label: "Vision",
     href: "/impact",
     description: "The future we hope to help build.",
+  },
+  {
+    label: "Gallery",
+    href: "/gallery",
+    description: "Photos across our relief and focus areas.",
   },
   {
     label: "Contact",

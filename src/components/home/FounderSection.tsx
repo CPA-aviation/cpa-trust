@@ -83,7 +83,7 @@ export function FounderSection() {
                 <div>
                   <div className="founder-plaque-name">Smt. Santosh Arora</div>
                   <div className="founder-plaque-role">
-                    Founder &amp; Guiding Inspiration
+                    Founder Vision &amp; Guiding Inspiration
                   </div>
                 </div>
                 <span className="founder-seal">
@@ -107,7 +107,7 @@ export function FounderSection() {
 
             <MotionReveal variant="fromRight" delay={0.1}>
               <p className="founder-sub">
-                Honouring Smt. Santosh Arora — Founder of Santosh Arora Trust
+                Honouring Smt. Santosh Arora — Vision of Santosh Arora Trust
               </p>
             </MotionReveal>
 

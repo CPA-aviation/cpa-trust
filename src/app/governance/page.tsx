@@ -232,6 +232,15 @@ export default function GovernancePage() {
 
                 <div className="grid gap-1 py-4 sm:grid-cols-12 sm:gap-4">
                   <dt className="font-semibold text-text-subtle sm:col-span-5">
+                    Registered Office Address
+                  </dt>
+                  <dd className="font-medium text-text-primary sm:col-span-7">
+                    {registration.registeredOfficeAddress}
+                  </dd>
+                </div>
+
+                <div className="grid gap-1 py-4 sm:grid-cols-12 sm:gap-4">
+                  <dt className="font-semibold text-text-subtle sm:col-span-5">
                     Location &amp; Where Money Is Used
                   </dt>
                   <dd className="text-text-primary sm:col-span-7">

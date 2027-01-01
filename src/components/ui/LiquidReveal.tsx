@@ -11,6 +11,34 @@ import { useReplayInView } from "@/components/ui/MotionReveal";
 
 const LIQUID_EASE = [0.36, 0.04, 0.22, 1] as const;
 
+type LiquidPhase =
+  | { mode: "static"; progress: 1 }
+  | { mode: "animate"; from: number; duration: number }
+  | { mode: "reset"; progress: 0 }
+  | { mode: "hold" };
+
+function resolveLiquidPhase(params: {
+  prefersReduced: boolean;
+  inView: boolean;
+  priority: boolean;
+  effectiveReplay: boolean;
+  hasPlayedInitial: boolean;
+  duration: number;
+}): LiquidPhase {
+  if (params.prefersReduced) return { mode: "static", progress: 1 };
+  if (params.inView) {
+    const from = params.priority && !params.hasPlayedInitial ? 0.35 : 0;
+    return {
+      mode: "animate",
+      from,
+      duration: params.priority && from > 0 ? 0.72 : params.duration,
+    };
+  }
+  return params.effectiveReplay
+    ? { mode: "reset", progress: 0 }
+    : { mode: "hold" };
+}
+
 function buildWaveClipPath(p: number): string {
   const clamped = Math.max(0, Math.min(1, p));
   const y = 1.08 - clamped * 1.28;
@@ -75,31 +103,40 @@ export function LiquidReveal({
       }
     };
 
-    if (prefersReduced) {
-      syncPath(1);
-      return;
-    }
+    const phase = resolveLiquidPhase({
+      prefersReduced,
+      inView,
+      priority,
+      effectiveReplay,
+      hasPlayedInitial: hasPlayedInitialRef.current,
+      duration,
+    });
 
-    if (inView) {
-      const startP = priority && !hasPlayedInitialRef.current ? 0.35 : 0;
-      hasPlayedInitialRef.current = true;
-      syncPath(startP);
-      const controls = animate(progress, 1, {
-        duration: priority && startP > 0 ? 0.72 : duration,
-        delay,
-        ease: LIQUID_EASE,
-      });
-      controlsRef.current = controls;
-      return () => {
-        controls.stop();
-        if (controlsRef.current === controls) {
-          controlsRef.current = null;
-        }
-      };
-    }
-
-    if (effectiveReplay) {
-      syncPath(0);
+    switch (phase.mode) {
+      case "static":
+        syncPath(phase.progress);
+        return;
+      case "animate": {
+        hasPlayedInitialRef.current = true;
+        syncPath(phase.from);
+        const controls = animate(progress, 1, {
+          duration: phase.duration,
+          delay,
+          ease: LIQUID_EASE,
+        });
+        controlsRef.current = controls;
+        return () => {
+          controls.stop();
+          if (controlsRef.current === controls) {
+            controlsRef.current = null;
+          }
+        };
+      }
+      case "reset":
+        syncPath(phase.progress);
+        return;
+      case "hold":
+        return;
     }
   }, [inView, priority, effectiveReplay, duration, delay, prefersReduced, progress]);
 

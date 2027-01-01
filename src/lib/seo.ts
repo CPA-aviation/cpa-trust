@@ -157,8 +157,11 @@ export function buildOrganizationJsonLd() {
     },
     address: {
       "@type": "PostalAddress",
+      streetAddress:
+        "2A/8A, Third Floor, Municipal No 63, Rama Road, Najafgarh Road Industrial Area, Patel Nagar",
       addressLocality: "New Delhi",
       addressRegion: "Delhi",
+      postalCode: "110015",
       addressCountry: "IN",
     },
     identifier: [

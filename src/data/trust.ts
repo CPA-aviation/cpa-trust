@@ -58,8 +58,7 @@ export interface TrustRegistrationRecord {
   correspondencePhone: string;
   /** Kept null until exact registration date discrepancy (12 Oct vs 13 Oct vs 28 Oct 2026) is clarified. */
   registrationDate: string | null;
-  /** Kept null until exact canonical street address formatting across Deed p. 5, e-Stamp p. 1 & DARPAN p. 1 is confirmed. */
-  registeredOfficeAddress: string | null;
+  registeredOfficeAddress: string;
   /** Kept null for public display until Rs. 11,000 corpus vs Rs. 0 consideration / Schedule wording is clarified. */
   initialCorpusNote: string | null;
   documentsVerifiedInRepo: boolean;
@@ -173,9 +172,10 @@ export const SANTOSH_ARORA_TRUST: TrustProfile = {
     darpanPrimarySector: "Women's Development & Empowerment",
     darpanSecondarySector: "Education & Literacy",
     correspondenceEmail: "santosharorafoundation@gmail.com",
-    correspondencePhone: "7428318885",
+    correspondencePhone: "9811004236",
     registrationDate: null,
-    registeredOfficeAddress: null,
+    registeredOfficeAddress:
+      "2A/8A, Third Floor, Municipal No 63, Rama Road, Najafgarh Road Industrial Area, New Delhi, Patel Nagar – 110015",
     initialCorpusNote: null,
     documentsVerifiedInRepo: true,
   },
@@ -587,34 +587,6 @@ export const SANTOSH_ARORA_TRUST: TrustProfile = {
           page: "PDF p. 1",
           excerpt:
             "Header bar: 'Registration Date: 28-10-2026' (also 'Generated on: 28-10-2026'); NPO Details section: 'Date of Registration: 12-10-2026'.",
-        },
-      ],
-    },
-    {
-      field: "Exact office address wording",
-      summary:
-        "All records point to the same premises at 2A/8A, Third Floor, Municipal No. 63, Rama Road, Najafgarh Road Industrial Area, New Delhi - 110015, but exact wording, locality tags, and spelling vary across three locations (including a 'MINICIPAL' typo in Deed Clause 2, landmark 'NEAR ANDAZ BANQUET' in Deed Clause 2, and 'Patel Nagar' in DARPAN).",
-      status: "requires_confirmation",
-      publicDisplayPolicy:
-        "The address is written slightly differently in each document. Until the trustees confirm the correct wording, we only show the area (West Delhi / New Delhi, India).",
-      references: [
-        {
-          document: "TRUST_DEED",
-          page: "PDF p. 1 (e-Stamp Property Description)",
-          excerpt:
-            "SANTOSH ARORA TRUST, AT 2A/8A, THIRD FLOOR, MUNICIPAL NO. 63, RAMA ROAD, NAJAFGARH ROAD INDUSTRIAL AREA, NEW DELHI-110015",
-        },
-        {
-          document: "TRUST_DEED",
-          page: "PDF p. 5 (::3:: Clause 2)",
-          excerpt:
-            "HOUSE NO. 2A/8A, THIRD FLOOR, MINICIPAL NO. 63, RAMA ROAD, NAJAFGARH ROAD INDUSTRIAL AREA, NEAR ANDAZ BANQUET, NEW DELHI, DELHI-110015",
-        },
-        {
-          document: "DARPAN",
-          page: "PDF p. 1 (NPO Address)",
-          excerpt:
-            "2A/8A, Third Floor, Municipal No 63, Rama Road, Najafgarh Road Industrial Area, New Delhi, Patel Nagar - 110015 (District: WEST (Delhi))",
         },
       ],
     },

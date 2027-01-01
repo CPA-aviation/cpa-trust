@@ -49,39 +49,53 @@ export class InMemoryRateLimiter implements RateLimiter {
     this.now = options.now ?? (() => Date.now());
   }
 
+  private classifyBucket(
+    existing: Bucket | undefined,
+    timestamp: number
+  ):
+    | { state: "reset" }
+    | { state: "limited"; bucket: Bucket }
+    | { state: "active"; bucket: Bucket } {
+    if (!existing || existing.resetAt <= timestamp) return { state: "reset" };
+    return existing.count >= this.maxRequests
+      ? { state: "limited", bucket: existing }
+      : { state: "active", bucket: existing };
+  }
+
   async consume(key: string): Promise<RateLimitResult> {
     const timestamp = this.now();
     this.pruneExpired(timestamp);
 
     const normalizedKey = key.trim() || "unknown";
-    const existing = this.buckets.get(normalizedKey);
+    const decision = this.classifyBucket(this.buckets.get(normalizedKey), timestamp);
 
-    if (!existing || existing.resetAt <= timestamp) {
-      if (this.buckets.size >= this.maxEntries) {
-        const oldestKey = this.buckets.keys().next().value;
-        if (oldestKey !== undefined) {
-          this.buckets.delete(oldestKey);
+    switch (decision.state) {
+      case "reset": {
+        if (this.buckets.size >= this.maxEntries) {
+          const oldestKey = this.buckets.keys().next().value;
+          if (oldestKey !== undefined) {
+            this.buckets.delete(oldestKey);
+          }
         }
+
+        this.buckets.set(normalizedKey, {
+          count: 1,
+          resetAt: timestamp + this.windowMs,
+        });
+        return { allowed: true, retryAfterSeconds: 0 };
       }
-
-      this.buckets.set(normalizedKey, {
-        count: 1,
-        resetAt: timestamp + this.windowMs,
-      });
-
-      return { allowed: true, retryAfterSeconds: 0 };
+      case "limited": {
+        const retryAfterSeconds = Math.max(
+          1,
+          Math.ceil((decision.bucket.resetAt - timestamp) / 1000)
+        );
+        return { allowed: false, retryAfterSeconds };
+      }
+      case "active": {
+        decision.bucket.count += 1;
+        return { allowed: true, retryAfterSeconds: 0 };
+      }
     }
-
-    if (existing.count >= this.maxRequests) {
-      const retryAfterSeconds = Math.max(
-        1,
-        Math.ceil((existing.resetAt - timestamp) / 1000)
-      );
-      return { allowed: false, retryAfterSeconds };
-    }
-
-    existing.count += 1;
-    return { allowed: true, retryAfterSeconds: 0 };
   }
 
   private pruneExpired(timestamp: number): void {

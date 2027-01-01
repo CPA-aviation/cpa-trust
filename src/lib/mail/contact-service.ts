@@ -187,7 +187,8 @@ export async function processContactRequest(
       transport,
     });
 
-    const confirmationMessage = delivery.acknowledgementSent
+    const acknowledgementSent = delivery.acknowledgement === "sent";
+    const confirmationMessage = acknowledgementSent
       ? `Your message has been delivered to Santosh Arora Trust, and a confirmation email has been sent to ${normalized.email}.`
       : `Your message has been delivered to Santosh Arora Trust.`;
 
@@ -196,7 +197,7 @@ export async function processContactRequest(
       body: {
         ok: true,
         message: confirmationMessage,
-        acknowledgementSent: delivery.acknowledgementSent,
+        acknowledgementSent,
       },
     };
   } catch (error) {

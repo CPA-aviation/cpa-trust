@@ -31,10 +31,11 @@ export interface SmtpTransportLike {
   sendMail(options: SendMailOptions): Promise<SmtpSendResult>;
 }
 
+export type AcknowledgementOutcome = "sent" | "failed" | "skipped";
+
 export interface SendContactEmailsResult {
   notificationMessageId: string;
-  acknowledgementSent: boolean;
-  acknowledgementAttempted: boolean;
+  acknowledgement: AcknowledgementOutcome;
 }
 
 export class SmtpConfigurationError extends Error {
@@ -322,8 +323,7 @@ export async function sendContactEmails(
   if (!config.sendAutoReply) {
     return {
       notificationMessageId,
-      acknowledgementSent: false,
-      acknowledgementAttempted: false,
+      acknowledgement: "skipped",
     };
   }
 
@@ -334,8 +334,7 @@ export async function sendContactEmails(
     assertSmtpAccepted(ackResult);
     return {
       notificationMessageId,
-      acknowledgementSent: true,
-      acknowledgementAttempted: true,
+      acknowledgement: "sent",
     };
   } catch (error) {
     console.warn(
@@ -344,8 +343,7 @@ export async function sendContactEmails(
     );
     return {
       notificationMessageId,
-      acknowledgementSent: false,
-      acknowledgementAttempted: true,
+      acknowledgement: "failed",
     };
   }
 }

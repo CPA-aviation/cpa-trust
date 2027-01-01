@@ -1,6 +1,5 @@
 import Link from "next/link";
 import {
-  AlertCircle,
   ArrowUpRight,
   Building2,
   Landmark,
@@ -112,16 +111,13 @@ export function OfficialContactPanel() {
         </CardHeader>
 
         <div className="mt-4 space-y-3">
-          <div className="flex items-start gap-2.5 rounded-xl bg-bg-orange-wash p-3.5 ring-1 ring-brand-orange/35">
-            <AlertCircle
-              className="mt-0.5 h-4 w-4 shrink-0 text-text-primary"
+          <div className="flex items-start gap-2.5 rounded-xl bg-[#f4f8fe] p-4 ring-1 ring-[#77a2e2]/35">
+            <MapPin
+              className="mt-0.5 h-4 w-4 shrink-0 text-[#184385]"
               aria-hidden="true"
             />
-            <p className="text-xs leading-relaxed text-text-primary/90">
-              <strong>Office Address:</strong> Our address is written slightly
-              differently in the Trust Deed, the e-Stamp paper and on DARPAN. We
-              will share the full street address once the trustees confirm the
-              correct wording.
+            <p className="text-xs font-medium leading-relaxed text-[#0d2140] sm:text-sm">
+              {registration.registeredOfficeAddress}
             </p>
           </div>
         </div>

@@ -29,6 +29,9 @@ interface Speck {
   phase: number;
 }
 
+type HeroLoopState = "running" | "paused";
+type HeroPointerState = { active: false } | { active: true; x: number; y: number };
+
 export function HeroAtelier() {
   const stageRef = useRef<HTMLElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -51,11 +54,9 @@ export function HeroAtelier() {
     let width = container.clientWidth;
     let height = container.clientHeight;
     let rafId = 0;
-    let visible = true;
+    let loopState: HeroLoopState = "running";
 
-    let pointerActive = false;
-    let targetPx = width * 0.5;
-    let targetPy = height * 0.5;
+    let pointer: HeroPointerState = { active: false };
     let currentNx = 0;
     let currentNy = 0;
     let targetNx = 0;
@@ -85,15 +86,15 @@ export function HeroAtelier() {
     const onPointerMove = (e: PointerEvent) => {
       if (!finePointer) return;
       const rect = container.getBoundingClientRect();
-      targetPx = e.clientX - rect.left;
-      targetPy = e.clientY - rect.top;
-      targetNx = ((targetPx / Math.max(rect.width, 1)) - 0.5) * 2;
-      targetNy = ((targetPy / Math.max(rect.height, 1)) - 0.5) * 2;
-      pointerActive = true;
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      targetNx = ((x / Math.max(rect.width, 1)) - 0.5) * 2;
+      targetNy = ((y / Math.max(rect.height, 1)) - 0.5) * 2;
+      pointer = { active: true, x, y };
     };
 
     const onPointerLeave = () => {
-      pointerActive = false;
+      pointer = { active: false };
       targetNx = 0;
       targetNy = 0;
     };
@@ -106,18 +107,13 @@ export function HeroAtelier() {
     const ro = new ResizeObserver(resize);
     ro.observe(container);
 
-    const io = new IntersectionObserver(
-      (entries) => {
-        visible = Boolean(entries[0]?.isIntersecting);
-      },
-      { threshold: 0.02 }
-    );
-    io.observe(container);
-
     let tick = 0;
     const render = () => {
+      if (loopState === "paused") {
+        rafId = 0;
+        return;
+      }
       rafId = window.requestAnimationFrame(render);
-      if (!visible) return;
 
       tick += 0.015;
 
@@ -135,9 +131,9 @@ export function HeroAtelier() {
         let repelX = 0;
         let repelY = 0;
 
-        if (pointerActive && finePointer) {
-          const dx = s.x - targetPx;
-          const dy = s.y - targetPy;
+        if (pointer.active && finePointer) {
+          const dx = s.x - pointer.x;
+          const dy = s.y - pointer.y;
           const distSq = dx * dx + dy * dy;
           if (distSq > 4 && distSq < 18000) {
             const dist = Math.sqrt(distSq);
@@ -164,6 +160,24 @@ export function HeroAtelier() {
         ctx.fill();
       }
     };
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        const isVisible = Boolean(entries[0]?.isIntersecting);
+        if (isVisible && loopState === "paused") {
+          loopState = "running";
+          if (!rafId) rafId = window.requestAnimationFrame(render);
+        } else if (!isVisible && loopState === "running") {
+          loopState = "paused";
+          if (rafId) {
+            window.cancelAnimationFrame(rafId);
+            rafId = 0;
+          }
+        }
+      },
+      { threshold: 0.02 }
+    );
+    io.observe(container);
 
     rafId = window.requestAnimationFrame(render);
     return () => {

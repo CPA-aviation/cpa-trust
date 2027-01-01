@@ -27,6 +27,9 @@ interface PulseWave {
   strength: number;
 }
 
+type SphereInteractionPhase = "idle" | "active" | "settling";
+type SphereLoopState = "stopped" | "running" | "suspended";
+
 const IS_DEV = process.env.NODE_ENV !== "production";
 
 function clamp(v: number, min: number, max: number): number {
@@ -331,7 +334,7 @@ export function HalftoneLiquidSphere({ className = "" }: { className?: string })
 
     let lastDebugUpdate = 0;
 
-    const drawFrame = (timeSec: number, dt: number) => {
+    const drawFrame = (timeSec: number, dt: number): SphereInteractionPhase => {
       if (order.length !== sphere.count) {
         order = new Int16Array(sphere.count);
         for (let i = 0; i < sphere.count; i++) order[i] = i;
@@ -678,41 +681,56 @@ export function HalftoneLiquidSphere({ className = "" }: { className?: string })
         ctx.fill();
       }
 
+      const spherePhase: SphereInteractionPhase = pointerActive
+        ? "active"
+        : pointerDecay > 0.004 || waves.length > 0 || maxDispNorm > 0.0006
+          ? "settling"
+          : "idle";
+
       // Development-only telemetry readout (zero React state updates)
       if (IS_DEV && debugRef.current && timeSec - lastDebugUpdate > 0.06) {
         lastDebugUpdate = timeSec;
         const strengthPx = (maxDispNorm * radius).toFixed(1);
-        debugRef.current.textContent = `Sphere Debug · ${pointerActive ? "ACTIVE" : "IDLE"} · ptr=(${Math.round(smoothPx)}, ${Math.round(smoothPy)}) · affected=${affectedDots} · disp=${strengthPx}px`;
+        debugRef.current.textContent = `Sphere Debug · ${spherePhase.toUpperCase()} · ptr=(${Math.round(smoothPx)}, ${Math.round(smoothPy)}) · affected=${affectedDots} · disp=${strengthPx}px`;
       }
 
-      return pointerActive || pointerDecay > 0.004 || waves.length > 0 || maxDispNorm > 0.0006;
+      return spherePhase;
     };
 
     // Initial static frame for instant paint and reduced motion
     drawFrame(0, 0);
 
     let rafId = 0;
+    let loopState: SphereLoopState = "stopped";
     let lastTs = performance.now();
 
     const loop = (now: number) => {
       rafId = 0;
       if (!visible || tabHidden) {
         lastTs = now;
-        if (!prefersReduced || pointerActive || pointerDecay > 0.004 || waves.length > 0) {
+        const hasPendingImpulse = pointerActive || pointerDecay > 0.004 || waves.length > 0;
+        if (!prefersReduced || hasPendingImpulse) {
+          loopState = "suspended";
           rafId = window.requestAnimationFrame(loop);
+        } else {
+          loopState = "stopped";
         }
         return;
       }
       const dt = Math.min(0.032, Math.max(0.004, (now - lastTs) / 1000));
       lastTs = now;
-      const stillActive = drawFrame(now * 0.001, dt);
-      if (!prefersReduced || stillActive) {
+      const spherePhase = drawFrame(now * 0.001, dt);
+      if (!prefersReduced || spherePhase !== "idle") {
+        loopState = "running";
         rafId = window.requestAnimationFrame(loop);
+      } else {
+        loopState = "stopped";
       }
     };
 
     wakeLoop = () => {
-      if (!rafId) {
+      if (loopState === "stopped" || !rafId) {
+        loopState = !visible || tabHidden ? "suspended" : "running";
         lastTs = performance.now();
         rafId = window.requestAnimationFrame(loop);
       }

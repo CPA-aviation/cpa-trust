@@ -28,6 +28,12 @@ const WOMEN_TAGS = [
   "Legal & Safe Support",
 ] as const;
 
+const GAU_SEVA_TAGS = [
+  "Financial Support",
+  "Shri Mataji Gaushala",
+  "Barsana, Mathura",
+] as const;
+
 export function FloodReliefSection() {
   const { registration } = SANTOSH_ARORA_TRUST;
 
@@ -71,7 +77,7 @@ export function FloodReliefSection() {
             <p className="text-sm leading-relaxed text-white/80 sm:text-base">
               Action rooted in compassion — pairing rapid emergency flood
               support with lasting dignity, learning, and self-reliance for
-              women.
+              women and child welfare.
             </p>
             <p className="mt-3 inline-flex items-center gap-2 text-xs font-medium text-white/70">
               <ShieldCheck
@@ -172,7 +178,7 @@ export function FloodReliefSection() {
                 loop
                 playsInline
                 preload="auto"
-                aria-label="Women Empowerment — Santosh Arora Trust"
+                aria-label="Women and Child Empowerment — Santosh Arora Trust"
                 className="pointer-events-none h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]"
               >
                 Your browser does not support the video tag.
@@ -186,14 +192,14 @@ export function FloodReliefSection() {
                   id="home-women-heading"
                   className="font-serif text-2xl font-semibold tracking-tight text-white sm:text-3xl"
                 >
-                  Women Empowerment &amp; Dignity
+                  Women &amp; Child Empowerment
                 </h3>
               </div>
             </div>
 
             <div className="mt-6 flex flex-1 flex-col px-1">
               <p className="text-base leading-relaxed text-white/82">
-                Listed as our primary sector on NGO DARPAN, women&apos;s
+                Listed as our primary sector on NGO DARPAN, women and child
                 empowerment sits at the heart of Santosh Arora Trust — enabling
                 learning, livelihoods, and self-reliance.
               </p>
@@ -214,13 +220,71 @@ export function FloodReliefSection() {
                   href="/focus-areas#women-empowerment"
                   className="inline-flex h-11 items-center gap-2 rounded-full bg-white px-6 text-sm font-semibold text-[#0d2140] shadow-[0_12px_28px_-10px_rgba(0,0,0,0.45)] transition-all duration-250 hover:-translate-y-0.5 hover:bg-[#edf4fd]"
                 >
-                  Explore Women Empowerment
+                  Explore Women &amp; Child Empowerment
                   <ArrowRight className="h-4 w-4 text-[#184385]" aria-hidden="true" />
                 </Link>
               </div>
             </div>
           </MotionReveal>
         </div>
+
+        {/* FEATURED INITIATIVE: Gau Seva & Animal Welfare */}
+        <MotionReveal variant="rise" delay={0.08} className="mt-12">
+          <div className="group grid items-center gap-8 overflow-hidden rounded-[1.5rem] bg-white/8 p-5 ring-1 ring-white/20 backdrop-blur-sm transition-colors duration-300 hover:bg-white/11 sm:p-7 lg:grid-cols-12 lg:gap-10">
+            <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl bg-[#081529] ring-1 ring-white/20 lg:col-span-5">
+              <Image
+                src="/images/gau-seva/hero-cow-calf.jpg"
+                alt="An Indian cow and calf being lovingly cared for — Gau Seva supported by Santosh Arora Trust"
+                fill
+                quality={90}
+                sizes="(max-width: 1024px) 100vw, 40vw"
+                className="object-cover object-[65%_center] transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#081529]/75 via-transparent to-transparent"
+              />
+              <span className="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full bg-[#081529]/65 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#f0d48a] ring-1 ring-[#e8c670]/35 backdrop-blur-md">
+                Animal Welfare · Active Support
+              </span>
+            </div>
+
+            <div className="flex flex-col lg:col-span-7">
+              <h3
+                id="home-gau-seva-heading"
+                className="font-serif text-2xl font-semibold tracking-tight text-white sm:text-3xl"
+              >
+                Gau Seva &amp; Animal Welfare
+              </h3>
+
+              <p className="mt-3 max-w-2xl text-base leading-relaxed text-white/84">
+                Supporting Shri Mataji Gaushala in Barsana through financial
+                contributions towards the care and welfare of cows and calves.
+              </p>
+
+              <div className="mt-5 flex flex-wrap gap-2">
+                {GAU_SEVA_TAGS.map((tag) => (
+                  <span
+                    key={tag}
+                    className="rounded-full bg-white/10 px-3.5 py-1.5 text-xs font-medium text-white/95 ring-1 ring-white/20 backdrop-blur-sm"
+                  >
+                    {tag}
+                  </span>
+                ))}
+              </div>
+
+              <div className="mt-7 flex flex-wrap items-center gap-4">
+                <Link
+                  href="/gau-seva"
+                  className="inline-flex h-11 items-center gap-2 rounded-full bg-white px-6 text-sm font-semibold text-[#0d2140] shadow-[0_12px_28px_-10px_rgba(0,0,0,0.45)] transition-all duration-250 hover:-translate-y-0.5 hover:bg-[#faf5e8]"
+                >
+                  Explore Gau Seva
+                  <ArrowRight className="h-4 w-4 text-[#9b7223]" aria-hidden="true" />
+                </Link>
+              </div>
+            </div>
+          </div>
+        </MotionReveal>
 
         {/* Three Core Flood Relief Operations — Cinema Editorial Photo Strip */}
         <MotionStagger className="mt-16 grid gap-7 border-t border-white/15 pt-12 md:grid-cols-3">

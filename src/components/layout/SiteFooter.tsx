@@ -58,6 +58,30 @@ export function SiteFooter() {
                   </Link>
                 </li>
               ))}
+              <li>
+                <Link
+                  href="/gau-seva"
+                  className="text-text-secondary transition-colors hover:text-brand-forest"
+                >
+                  Gau Seva
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/flood-relief"
+                  className="text-text-secondary transition-colors hover:text-brand-forest"
+                >
+                  Flood Relief
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/donate"
+                  className="font-semibold text-[#0d2140] transition-colors hover:text-[#184385]"
+                >
+                  Donate
+                </Link>
+              </li>
             </ul>
           </div>
 
@@ -102,6 +126,12 @@ export function SiteFooter() {
                   Jurisdiction:{" "}
                 </dt>
                 <dd className="inline">{registration.jurisdiction}</dd>
+              </div>
+              <div>
+                <dt className="inline font-medium text-text-primary">
+                  Office:{" "}
+                </dt>
+                <dd className="inline">{registration.registeredOfficeAddress}</dd>
               </div>
             </dl>
 
