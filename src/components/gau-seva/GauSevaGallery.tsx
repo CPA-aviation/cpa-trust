@@ -122,19 +122,17 @@ export function GauSevaGallery() {
         })}
       </div>
 
-      {/* 8pt Layered Glass Masonry Grid */}
-      <div className="mt-8 columns-1 gap-6 space-y-6 sm:columns-2 lg:columns-3">
+      {/* 8pt Aligned Layered Glass Grid */}
+      <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {visiblePhotos.map((photo, index) => (
-          <figure key={photo.id} className="group break-inside-avoid">
+          <figure key={photo.id} className="group h-full">
             <button
               type="button"
               onClick={() => openPhoto(index)}
               aria-label={`Open photograph: ${photo.title}`}
-              className="block w-full cursor-pointer overflow-hidden rounded-2xl border border-white/80 bg-white/60 p-2 text-left shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_18px_42px_-18px_rgba(13,33,64,0.18)] backdrop-blur-lg transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.98),0_26px_54px_-18px_rgba(13,33,64,0.25)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0d2140]"
+              className="block h-full w-full cursor-pointer overflow-hidden rounded-2xl border border-white/80 bg-white/60 p-2 text-left shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_18px_42px_-18px_rgba(13,33,64,0.18)] backdrop-blur-lg transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.98),0_26px_54px_-18px_rgba(13,33,64,0.25)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0d2140]"
             >
-              <div
-                className={`relative w-full overflow-hidden rounded-lg bg-[#0b1c34] ${photo.aspectClass}`}
-              >
+              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-lg bg-[#0b1c34]">
                 <Image
                   src={photo.imageSrc}
                   alt={photo.imageAlt}

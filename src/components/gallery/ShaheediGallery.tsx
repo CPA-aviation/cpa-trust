@@ -11,8 +11,7 @@ export interface LangarPhoto {
   src: string;
   alt: string;
   caption: string;
-  aspectClass: string;
-  isPoster?: boolean;
+  objectPosition?: string;
 }
 
 const POSTER_ITEM: LangarPhoto = {
@@ -20,75 +19,131 @@ const POSTER_ITEM: LangarPhoto = {
   src: "/images/gallery/shaheedi-diwas-poster.jpg",
   alt: "Shaheedi Diwas Milk Langar banner by Santosh Arora Trust",
   caption: "Shaheedi Diwas — Community Milk Langar by Santosh Arora Trust.",
-  aspectClass: "aspect-[2.6/1]",
-  isPoster: true,
 };
 
-const LANGAR_PHOTOS: readonly LangarPhoto[] = [
-  {
-    id: "langar-pour",
-    src: "/images/gallery/langar-seva-04.jpg",
-    alt: "Volunteer pouring freshly prepared saffron and almond milk into the large serving vessel",
-    caption: "Freshly prepared kesar badam milk poured into the serving vessel.",
-    aspectClass: "aspect-[3/4]",
-  },
-  {
-    id: "langar-setup",
-    src: "/images/gallery/langar-seva-01.jpg",
-    alt: "Santosh Arora Trust volunteers arranging cups and serving warm milk at the Shaheedi Diwas langar table",
-    caption: "Volunteers setting up cups and prasad along the seva counter.",
-    aspectClass: "aspect-[16/10]",
-  },
-  {
-    id: "langar-serving-cups",
-    src: "/images/gallery/langar-seva-03.jpg",
-    alt: "Volunteers filling paper cups with warm saffron-almond milk for visitors at the langar",
-    caption: "Filling cups of warm saffron-almond milk for everyone stopping by.",
-    aspectClass: "aspect-[4/3]",
-  },
+const FEATURED_ROW: readonly LangarPhoto[] = [
   {
     id: "langar-queue",
     src: "/images/gallery/langar-queue.jpg",
     alt: "Community members, elders, and families waiting in a calm line to receive warm milk at the Shaheedi Diwas langar",
     caption: "Neighbours, elders, and families lining up peacefully for the langar.",
-    aspectClass: "aspect-[16/10]",
-  },
-  {
-    id: "langar-pouring-close",
-    src: "/images/gallery/langar-seva-02.jpg",
-    alt: "Volunteers carefully ladling hot kesar badam milk into paper cups",
-    caption: "Serving hot milk with care behind the langar table.",
-    aspectClass: "aspect-[3/4]",
+    objectPosition: "object-center",
   },
   {
     id: "langar-drinking-milk",
     src: "/images/gallery/langar-drinking-milk.jpg",
     alt: "Elders, women, and a child smiling as they drink warm saffron-almond milk outside the langar tent",
     caption: "Sharing warm cups of milk together on a chilly winter morning.",
-    aspectClass: "aspect-[16/10]",
+    objectPosition: "object-center",
+  },
+] as const;
+
+const GRID_PHOTOS: readonly LangarPhoto[] = [
+  {
+    id: "langar-setup",
+    src: "/images/gallery/langar-seva-01.jpg",
+    alt: "Santosh Arora Trust volunteers arranging cups and serving warm milk at the Shaheedi Diwas langar table",
+    caption: "Volunteers setting up cups and prasad along the seva counter.",
+    objectPosition: "object-center",
+  },
+  {
+    id: "langar-serving-cups",
+    src: "/images/gallery/langar-seva-03.jpg",
+    alt: "Volunteers filling paper cups with warm saffron-almond milk for visitors at the langar",
+    caption: "Filling cups of warm saffron-almond milk for everyone stopping by.",
+    objectPosition: "object-center",
   },
   {
     id: "langar-team",
     src: "/images/gallery/langar-seva-05.jpg",
     alt: "Volunteers standing together behind the red-and-yellow langar counter serving the community",
     caption: "Our volunteers working side by side through the morning seva.",
-    aspectClass: "aspect-[16/10]",
+    objectPosition: "object-center",
+  },
+  {
+    id: "langar-pour",
+    src: "/images/gallery/langar-seva-04.jpg",
+    alt: "Volunteer pouring freshly prepared saffron and almond milk into the large serving vessel",
+    caption: "Freshly prepared kesar badam milk poured into the serving vessel.",
+    objectPosition: "object-[50%_38%]",
+  },
+  {
+    id: "langar-pouring-close",
+    src: "/images/gallery/langar-seva-02.jpg",
+    alt: "Volunteers carefully ladling hot kesar badam milk into paper cups",
+    caption: "Serving hot milk with care behind the langar table.",
+    objectPosition: "object-[50%_35%]",
   },
   {
     id: "langar-distribution",
     src: "/images/gallery/langar-seva-06.jpg",
     alt: "Volunteers handing out trays of warm milk and prasad to visitors",
     caption: "Handing out warm milk and prasad as the morning crowd gathered.",
-    aspectClass: "aspect-[16/10]",
+    objectPosition: "object-center",
   },
 ] as const;
 
 const ALL_LIGHTBOX_ITEMS: readonly LangarPhoto[] = [
   POSTER_ITEM,
-  ...LANGAR_PHOTOS,
+  ...FEATURED_ROW,
+  ...GRID_PHOTOS,
 ];
 
 type LightboxState = { open: false } | { open: true; index: number };
+
+const GLASS_FRAME =
+  "block w-full cursor-pointer overflow-hidden rounded-2xl border border-white/85 bg-white/65 p-2 text-left shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_20px_48px_-20px_rgba(13,33,64,0.18)] backdrop-blur-xl transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[inset_0_1px_0_rgba(255,255,255,1),0_28px_56px_-18px_rgba(13,33,64,0.25)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0d2140]";
+
+function GalleryTile({
+  photo,
+  aspectClass,
+  sizes,
+  onOpen,
+}: {
+  photo: LangarPhoto;
+  aspectClass: string;
+  sizes: string;
+  onOpen: () => void;
+}) {
+  return (
+    <figure className="group h-full">
+      <button
+        type="button"
+        onClick={onOpen}
+        aria-label={`Open photo: ${photo.caption}`}
+        className={`${GLASS_FRAME} h-full`}
+      >
+        <div
+          className={`relative w-full overflow-hidden rounded-lg bg-[#0b1c34] ${aspectClass}`}
+        >
+          <Image
+            src={photo.src}
+            alt={photo.alt}
+            fill
+            loading="lazy"
+            quality={90}
+            sizes={sizes}
+            className={`object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03] ${photo.objectPosition ?? "object-center"}`}
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#081529]/70 via-transparent to-transparent"
+          />
+
+          <figcaption className="absolute inset-x-2 bottom-2 flex items-center justify-between gap-4 rounded-lg border border-white/18 bg-[#09182e]/55 px-4 py-2 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.18)] backdrop-blur-md transition-colors duration-300 group-hover:bg-[#09182e]/72">
+            <p className="truncate text-xs font-medium leading-5 text-white/95 sm:text-sm">
+              {photo.caption}
+            </p>
+            <Expand
+              className="h-4 w-4 shrink-0 text-[#e8ca7e] transition-transform duration-300 group-hover:scale-110"
+              aria-hidden="true"
+            />
+          </figcaption>
+        </div>
+      </button>
+    </figure>
+  );
+}
 
 export function ShaheediGallery() {
   const prefersReduced = useSafeReducedMotion();
@@ -154,8 +209,8 @@ export function ShaheediGallery() {
   const active = lightbox.open ? ALL_LIGHTBOX_ITEMS[lightbox.index] : null;
 
   return (
-    <div>
-      {/* Featured Official Poster — First Image */}
+    <div className="space-y-6">
+      {/* Row 0: Full-Width Layered Glass Poster */}
       <figure className="group">
         <button
           type="button"
@@ -185,43 +240,29 @@ export function ShaheediGallery() {
         </button>
       </figure>
 
-      {/* Masonry Photography Grid */}
-      <div className="mt-10 columns-1 gap-6 space-y-6 sm:columns-2 lg:columns-3">
-        {LANGAR_PHOTOS.map((photo, idx) => (
-          <figure key={photo.id} className="group break-inside-avoid">
-            <button
-              type="button"
-              onClick={() => openIndex(idx + 1)}
-              aria-label={`Open photo: ${photo.caption}`}
-              className="block w-full cursor-pointer overflow-hidden rounded-2xl border border-white/85 bg-white/65 p-2 text-left shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_18px_44px_-18px_rgba(13,33,64,0.18)] backdrop-blur-xl transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[inset_0_1px_0_rgba(255,255,255,1),0_26px_54px_-18px_rgba(13,33,64,0.24)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0d2140]"
-            >
-              <div
-                className={`relative w-full overflow-hidden rounded-lg bg-[#0b1c34] ${photo.aspectClass}`}
-              >
-                <Image
-                  src={photo.src}
-                  alt={photo.alt}
-                  fill
-                  loading="lazy"
-                  quality={90}
-                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                  className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]"
-                />
-                <span
-                  aria-hidden="true"
-                  className="absolute right-4 top-4 grid h-8 w-8 place-items-center rounded-full border border-white/25 bg-[#0b1c34]/55 text-white opacity-0 backdrop-blur-md transition-opacity duration-300 group-hover:opacity-100"
-                >
-                  <Expand className="h-4 w-4 text-[#e8ca7e]" />
-                </span>
-              </div>
+      {/* Row 1: Perfectly Aligned 2-Column 16:10 Feature Row */}
+      <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+        {FEATURED_ROW.map((photo, idx) => (
+          <GalleryTile
+            key={photo.id}
+            photo={photo}
+            aspectClass="aspect-[16/10]"
+            sizes="(max-width: 768px) 100vw, 50vw"
+            onOpen={() => openIndex(idx + 1)}
+          />
+        ))}
+      </div>
 
-              <figcaption className="px-2 pb-2 pt-4">
-                <p className="text-sm leading-[1.6] text-[#243b5e]">
-                  {photo.caption}
-                </p>
-              </figcaption>
-            </button>
-          </figure>
+      {/* Rows 2 & 3: Perfectly Aligned 3-Column 4:3 Grid (6 Photos) */}
+      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {GRID_PHOTOS.map((photo, idx) => (
+          <GalleryTile
+            key={photo.id}
+            photo={photo}
+            aspectClass="aspect-[4/3]"
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+            onOpen={() => openIndex(idx + 1 + FEATURED_ROW.length)}
+          />
         ))}
       </div>
 
