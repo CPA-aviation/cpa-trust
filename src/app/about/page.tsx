@@ -304,8 +304,8 @@ export default function AboutPage() {
 
           <div className="space-y-8 lg:col-span-6">
             <EditorialImage
-              src="/images/home/intro.jpg"
-              alt="Parent sharing an open book with a young child seated together at a sunlit wooden table"
+              src="/images/interior/about-vision.jpg"
+              alt="An Indian woman mentor seated at a sunlit wooden table reading an illustrated book with two smiling young children in a community learning room"
               aspect="4/3"
               direction="liquidBottom"
               sizes="(max-width: 1024px) 100vw, 48vw"
