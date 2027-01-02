@@ -246,17 +246,25 @@ export function HeroAtelier() {
         </div>
 
         <div className="hero-media-col">
-          <div className="hero-photo-frame hero-photo-frame-square">
-            <Image
-              src="/images/home/children-care.jpg"
-              alt="Smiling Indian children cradled in caring hands beneath a white world globe against a clear sky-blue background"
-              fill
-              priority
-              fetchPriority="high"
-              quality={100}
-              sizes="(max-width: 960px) 86vw, 390px"
-              className="hero-photo-img hero-photo-img-center"
-            />
+          <div className="hero-photo-stage">
+            <div className="hero-glass-backplate" aria-hidden="true" />
+            <div className="hero-liquid-metal-shell">
+              <div className="hero-photo-glass-mat">
+                <div className="hero-photo-frame hero-photo-frame-square">
+                  <Image
+                    src="/images/home/children-care.jpg"
+                    alt="Smiling Indian children cradled in caring hands beneath a white world globe against a clear sky-blue background"
+                    fill
+                    priority
+                    fetchPriority="high"
+                    quality={100}
+                    sizes="(max-width: 960px) 88vw, 520px"
+                    className="hero-photo-img hero-photo-img-center"
+                  />
+                  <span className="hero-glass-glint" aria-hidden="true" />
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>

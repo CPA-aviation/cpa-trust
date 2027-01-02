@@ -68,10 +68,9 @@ export default function InitiativesPage() {
 
               <EditorialHeroReveal variant="fromLeft" delay={0.16}>
                 <p className="text-lead mt-5 max-w-xl">
-                  Santosh Arora Trust provides financial support towards Gau
-                  Seva at Shri Mataji Gaushala, Barsana, while carefully
-                  planning its own direct charitable programmes under Clause 4
-                  of our Trust Deed.
+                  Santosh Arora Trust supports Gau Seva and community seva
+                  initiatives while carefully planning its upcoming charitable
+                  programmes under Clause 4 of our Trust Deed.
                 </p>
               </EditorialHeroReveal>
             </div>
@@ -132,27 +131,26 @@ export default function InitiativesPage() {
                 </span>
               </div>
               <h2 className="text-heading-3 mt-3 text-text-primary">
-                Financial Support Started; Direct Programmes in Planning
+                Active Seva &amp; Upcoming Programmes
               </h2>
               <p className="mt-2 text-sm leading-relaxed text-text-secondary sm:text-base">
-                Santosh Arora Trust provides financial contributions to support
-                Shri Mataji Gaushala in Barsana (an independent organisation).
-                Our own direct on-ground projects under the six areas below are
-                still in planning, and we never publish unverified figures.
+                Alongside Gau Seva and community langar seva, our planned
+                programmes across the six areas below are being prepared
+                carefully, and we never publish unverified figures.
               </p>
             </div>
           </MotionReveal>
         </div>
       </Section>
 
-      {/* 2B. Active Financial Support Spotlight — Gau Seva */}
+      {/* 2B. Gau Seva Spotlight */}
       <Section surface="white" spacing="md" separatorBottom>
         <MotionReveal variant="rise">
           <div className="grid items-center gap-8 overflow-hidden rounded-[var(--radius-panel)] border border-[#e0d5c0] bg-[#faf7f0] p-6 shadow-[var(--shadow-soft)] sm:p-8 lg:grid-cols-12 lg:gap-10">
             <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-[#dfd3bc] bg-[#0d2140] lg:col-span-5">
               <Image
                 src="/images/gau-seva/hero-cow-calf.jpg"
-                alt="An Indian cow and calf being lovingly cared for — Gau Seva supported by Santosh Arora Trust"
+                alt="An Indian cow and calf being lovingly cared for — Gau Seva by Santosh Arora Trust"
                 fill
                 quality={90}
                 sizes="(max-width: 1024px) 100vw, 40vw"
@@ -163,16 +161,14 @@ export default function InitiativesPage() {
             <div className="lg:col-span-7">
               <div className="inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#8c6417] ring-1 ring-[#dfd3bc]">
                 <HeartHandshake className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>Active Financial Support · Animal Welfare</span>
+                <span>Animal Welfare · Gau Seva</span>
               </div>
               <h2 className="text-heading-2 mt-4 text-[#0d2140]">
-                Gau Seva — Supporting Shri Mataji Gaushala
+                Gau Seva &amp; Animal Welfare
               </h2>
               <p className="mt-3 text-base leading-relaxed text-[#1a3560]">
-                Santosh Arora Trust extends its commitment to compassion by
-                providing financial contributions to Shri Mataji Gaushala in
-                Barsana, Mathura, supporting its independent work sheltering,
-                nourishing, and caring for cows and calves in need.
+                Dedicated to the shelter, daily green fodder, veterinary care,
+                and compassionate protection of cows and calves in need.
               </p>
               <div className="mt-6 flex flex-wrap gap-3">
                 <ButtonLink href="/gau-seva" variant="primary" size="md">

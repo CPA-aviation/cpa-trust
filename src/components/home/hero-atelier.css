@@ -267,10 +267,80 @@
   background: rgba(255, 255, 255, 0.16);
 }
 
-/* Crisp Unfiltered 100% Clear Hero Media Frame */
+/* Layered Glass + Liquid Metal Hero Media Stage (Right-Aligned & Larger) */
 .hero-media-col {
   min-width: 0;
   width: 100%;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.hero-photo-stage {
+  position: relative;
+  width: 100%;
+  max-width: clamp(360px, 39vw, 520px);
+  margin-left: auto;
+  transform: translate3d(calc(var(--hx, 0) * 1px), calc(var(--hy, 0) * 1px), 0);
+  transition: transform 0.2s ease-out;
+  will-change: transform;
+}
+
+/* Layer 1: Offset Frosted Glass Backplate */
+.hero-glass-backplate {
+  position: absolute;
+  inset: 14px -14px -14px 14px;
+  border-radius: 30px;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.34) 0%,
+    rgba(218, 234, 255, 0.14) 55%,
+    rgba(255, 255, 255, 0.28) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.78),
+    0 24px 56px -18px rgba(10, 26, 56, 0.32);
+  pointer-events: none;
+}
+
+/* Layer 2: Liquid Metal Iridescent Chrome Bezel */
+.hero-liquid-metal-shell {
+  position: relative;
+  padding: 2.5px;
+  border-radius: 28px;
+  background: linear-gradient(
+    125deg,
+    rgba(255, 255, 255, 0.96) 0%,
+    rgba(192, 214, 245, 0.72) 22%,
+    rgba(255, 255, 255, 0.98) 44%,
+    rgba(128, 166, 224, 0.78) 66%,
+    rgba(242, 228, 194, 0.9) 82%,
+    rgba(255, 255, 255, 0.96) 100%
+  );
+  background-size: 240% 240%;
+  animation: heroLiquidMetal 9s ease-in-out infinite alternate;
+  box-shadow:
+    0 28px 64px -20px rgba(8, 22, 48, 0.42),
+    0 0 0 1px rgba(255, 255, 255, 0.45);
+}
+
+/* Layer 3: Inner Frosted Glass Mat */
+.hero-photo-glass-mat {
+  padding: 10px;
+  border-radius: 26px;
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.42) 0%,
+    rgba(232, 242, 255, 0.18) 50%,
+    rgba(255, 255, 255, 0.32) 100%
+  );
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    inset 0 -1px 0 rgba(13, 33, 64, 0.14);
 }
 
 .hero-photo-frame {
@@ -278,19 +348,36 @@
   width: 100%;
   aspect-ratio: 3 / 2;
   overflow: hidden;
-  border-radius: 22px;
-  border: 2px solid #ffffff;
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.85);
   background: #edf4fd;
-  box-shadow: none;
-  transform: translate3d(calc(var(--hx, 0) * 1px), calc(var(--hy, 0) * 1px), 0);
-  transition: transform 0.2s ease-out;
-  will-change: transform;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
 }
 
 .hero-photo-frame-square {
   aspect-ratio: 1 / 1;
-  max-width: 390px;
-  margin-inline: auto;
+  width: 100%;
+}
+
+/* Specular Liquid-Glass Light Glint */
+.hero-glass-glint {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    125deg,
+    rgba(255, 255, 255, 0.32) 0%,
+    rgba(255, 255, 255, 0.08) 26%,
+    transparent 48%,
+    transparent 74%,
+    rgba(255, 255, 255, 0.18) 100%
+  );
+  mix-blend-mode: screen;
+  transition: opacity 0.4s ease;
+}
+
+.hero-photo-stage:hover .hero-glass-glint {
+  opacity: 0.9;
 }
 
 .hero-photo-img {
@@ -304,8 +391,8 @@
   will-change: transform;
 }
 
-.hero-photo-frame:hover .hero-photo-img {
-  transform: scale(1.06);
+.hero-photo-stage:hover .hero-photo-img {
+  transform: scale(1.05);
 }
 
 .hero-photo-img-center {
@@ -446,10 +533,26 @@
   }
 }
 
+@keyframes heroLiquidMetal {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 100% 50%;
+  }
+}
+
 @media (max-width: 960px) {
   .hero-stage {
     grid-template-columns: 1fr;
     gap: 28px;
+  }
+  .hero-media-col {
+    justify-content: center;
+  }
+  .hero-photo-stage {
+    margin-inline: auto;
+    max-width: 440px;
   }
   .hero-copy-col {
     transform: translate3d(0, -18px, 0);
@@ -479,11 +582,13 @@
   .hero-line,
   .hero-enter-subcopy,
   .hero-enter-actions,
-  .hero-photo-img {
+  .hero-photo-img,
+  .hero-liquid-metal-shell {
     animation: none;
     transform: none;
     opacity: 1;
   }
+  .hero-photo-stage,
   .hero-photo-frame {
     transform: none;
     transition: none;

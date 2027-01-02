@@ -29,9 +29,9 @@ const WOMEN_TAGS = [
 ] as const;
 
 const GAU_SEVA_TAGS = [
-  "Financial Support",
-  "Shri Mataji Gaushala",
-  "Barsana, Mathura",
+  "Fodder & Nourishment",
+  "Shelter & Protection",
+  "Medical Care",
 ] as const;
 
 export function FloodReliefSection() {
@@ -258,8 +258,8 @@ export function FloodReliefSection() {
               </h3>
 
               <p className="mt-3 max-w-2xl text-base leading-relaxed text-white/84">
-                Supporting Shri Mataji Gaushala in Barsana through financial
-                contributions towards the care and welfare of cows and calves.
+                Dedicated to the shelter, daily nourishment, medical care, and
+                compassionate protection of cows and calves in need.
               </p>
 
               <div className="mt-5 flex flex-wrap gap-2">

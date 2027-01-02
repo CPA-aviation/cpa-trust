@@ -1,49 +1,38 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
+import { ArrowRight, ArrowUpRight, HeartHandshake } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { MotionReveal, ParallaxMedia } from "@/components/ui/MotionReveal";
 import { EditorialHeroReveal } from "@/components/interior/EditorialHeroReveal";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { AnimatedStatCounter } from "@/components/gau-seva/AnimatedStatCounter";
-import { AerialCampusViewer } from "@/components/gau-seva/AerialCampusViewer";
-import { GauSevaGallery } from "@/components/gau-seva/GauSevaGallery";
 import { ContributionLedger } from "@/components/gau-seva/ContributionLedger";
 import {
   GAU_SEVA_CONTRIBUTION_RECORDS,
-  GAUSHALA_SERVICES,
-  GAUSHALA_STATS,
-  SHRI_MATAJI_GAUSHALA,
+  GAU_SEVA_PILLARS,
 } from "@/data/gau-seva";
 import { SANTOSH_ARORA_TRUST } from "@/data/trust";
 import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
   path: "/gau-seva",
-  title: "Gau Seva – Supporting Shri Mataji Gaushala",
+  title: "Gau Seva — Animal Welfare",
   description:
-    "Santosh Arora Trust provides financial support to Shri Mataji Gaushala in Barsana, Mathura, Uttar Pradesh, standing alongside its mission of compassionate care, shelter, nourishment, and medical relief for cows and calves.",
+    "Santosh Arora Trust's Gau Seva initiative dedicated to the shelter, nourishment, protection, and compassionate care of cows and calves.",
   keywords: [
     "Gau Seva",
-    "Shri Mataji Gaushala Barsana",
     "Animal Welfare India",
-    "Cow Shelter Mathura",
+    "Cow Care and Protection",
     "Santosh Arora Trust Initiatives",
   ],
   ogImage: {
     url: "/images/gau-seva/hero-cow-calf.jpg",
     width: 1280,
     height: 720,
-    alt: "Indian cow and calf lovingly cared for in golden morning light — Gau Seva supported by Santosh Arora Trust",
+    alt: "Indian cow and calf lovingly cared for in golden morning light — Gau Seva by Santosh Arora Trust",
   },
 });
 
-/**
- * 8-Point Grid & Disciplined Type Scale Tokens:
- * Spacing: 8px (2), 16px (4), 24px (6), 32px (8), 40px (10), 48px (12), 64px (16), 80px (20), 96px (24)
- * Type Scale: 12px (xs) · 14px (sm) · 16px (base) · 20px (xl) · 24px (2xl) · 30/36px (3xl/4xl) · 48/60px (5xl/6xl)
- */
 const GLASS_PANEL =
   "rounded-2xl border border-white/80 bg-white/70 shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_20px_48px_-18px_rgba(13,33,64,0.16)] backdrop-blur-xl";
 
@@ -73,7 +62,7 @@ export default function GauSevaPage() {
       {/* SECTION 01 — CINEMATIC HERO */}
       <section
         aria-labelledby="gau-seva-hero-heading"
-        className="relative flex min-h-[72vh] items-end overflow-hidden bg-[#081529] text-white sm:items-center"
+        className="relative flex min-h-[70vh] items-end overflow-hidden bg-[#081529] text-white sm:items-center"
       >
         <div className="absolute inset-0">
           <Image
@@ -109,7 +98,7 @@ export default function GauSevaPage() {
           <div className="max-w-xl">
             <EditorialHeroReveal variant="eyebrow">
               <p className="text-xs font-medium uppercase leading-5 tracking-[0.2em] text-[#e8ca7e]">
-                Our Initiatives &nbsp;·&nbsp; Animal Welfare
+                Initiatives &nbsp;·&nbsp; Animal Welfare
               </p>
             </EditorialHeroReveal>
 
@@ -130,43 +119,38 @@ export default function GauSevaPage() {
                 Compassion Beyond Humanity.
               </p>
               <p className="mt-4 max-w-lg text-base leading-[1.75] text-white/82">
-                Santosh Arora Trust extends its commitment to compassion and
-                welfare by providing financial support to Shri Mataji Gaushala,
-                Barsana, helping care for cows and calves in need.
+                Santosh Arora Trust extends kindness and care to cows and calves
+                in need — supporting nourishment, shelter, medical attention,
+                and protection with dignity.
               </p>
             </EditorialHeroReveal>
 
             <EditorialHeroReveal variant="rise" delay={0.2}>
               <div className="mt-8 flex flex-wrap items-center gap-4">
                 <a
-                  href="#our-contribution"
+                  href="#care-pillars"
                   className="inline-flex h-12 items-center gap-2 rounded-full bg-white px-6 text-xs font-semibold uppercase tracking-[0.14em] text-[#0b1c34] shadow-[0_14px_32px_-10px_rgba(0,0,0,0.5)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#faf5e8]"
                 >
-                  <span>Our Contribution</span>
+                  <span>How We Care</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </a>
-                <a
-                  href="#gallery"
-                  className="inline-flex h-12 items-center rounded-full border border-white/25 bg-white/10 px-6 text-xs font-medium uppercase tracking-[0.14em] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.28)] backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:bg-white/18"
+                <Link
+                  href="/donate"
+                  className="inline-flex h-12 items-center gap-2 rounded-full border border-white/25 bg-white/10 px-6 text-xs font-medium uppercase tracking-[0.14em] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.28)] backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:bg-white/18"
                 >
-                  Explore Gallery
-                </a>
-              </div>
-
-              <div className="mt-8 inline-flex h-8 items-center gap-2 rounded-full border border-white/18 bg-white/8 px-4 text-xs text-white/85 shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] backdrop-blur-md">
-                <MapPin className="h-4 w-4 text-[#e8ca7e]" aria-hidden="true" />
-                <span>{SHRI_MATAJI_GAUSHALA.locationShort}</span>
+                  <HeartHandshake className="h-4 w-4 text-[#e8ca7e]" aria-hidden="true" />
+                  <span>Support Gau Seva</span>
+                </Link>
               </div>
             </EditorialHeroReveal>
           </div>
         </Container>
       </section>
 
-      {/* SECTION 02 — OUR CONTRIBUTION */}
+      {/* SECTION 02 — MISSION & PURPOSE */}
       <section
-        id="our-contribution"
-        aria-labelledby="contribution-heading"
-        className="ambient-field scroll-mt-24 border-b border-[#0d2140]/8 bg-gradient-to-b from-[#f3f7fd] via-[#faf8f4] to-[#ffffff] py-16 sm:py-20"
+        aria-labelledby="gau-seva-purpose-heading"
+        className="ambient-field border-b border-[#0d2140]/8 bg-gradient-to-b from-[#f3f7fd] via-[#faf8f4] to-[#ffffff] py-16 sm:py-20"
       >
         <div
           aria-hidden="true"
@@ -180,166 +164,50 @@ export default function GauSevaPage() {
         <Container size="wide" className="relative z-10">
           <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
             <MotionReveal variant="fromLeft" className="lg:col-span-6">
-              <div className="relative pb-10 sm:pb-12 sm:pr-10">
-                <div className={`${GLASS_PANEL} p-2`}>
-                  <div className="relative aspect-[16/10] w-full overflow-hidden rounded-lg bg-[#0b1c34]">
-                    <Image
-                      src="/images/gau-seva/cows-barsana-hill.jpg"
-                      alt="Indigenous cows resting peacefully at Shri Mataji Gaushala with the hills of Barsana in the background"
-                      fill
-                      quality={90}
-                      sizes="(max-width: 1024px) 100vw, 48vw"
-                      className="object-cover"
-                    />
-                  </div>
-                </div>
-
-                <div className="relative -mt-12 ml-auto w-[56%] max-w-[240px] rounded-2xl border border-white/90 bg-white/75 p-2 shadow-[inset_0_1px_0_rgba(255,255,255,1),0_22px_48px_-14px_rgba(13,33,64,0.28)] backdrop-blur-xl sm:absolute sm:bottom-0 sm:right-0 sm:mt-0 sm:w-[44%]">
-                  <div className="relative aspect-[4/3] w-full overflow-hidden rounded-lg bg-[#0b1c34]">
-                    <Image
-                      src="/images/gau-seva/calves-sleeping.jpg"
-                      alt="Young rescued calves sleeping peacefully together in warm morning sunlight at Shri Mataji Gaushala"
-                      fill
-                      quality={90}
-                      sizes="240px"
-                      className="object-cover"
-                    />
-                  </div>
+              <div className={`${GLASS_PANEL} p-2`}>
+                <div className="relative aspect-[16/10] w-full overflow-hidden rounded-lg bg-[#0b1c34]">
+                  <Image
+                    src="/images/gau-seva/gau-care-feeding.jpg"
+                    alt="Gentle Indian cows eating fresh green fodder in a sunlit shelter"
+                    fill
+                    quality={90}
+                    sizes="(max-width: 1024px) 100vw, 48vw"
+                    className="object-cover"
+                  />
                 </div>
               </div>
-              <p className={`${TYPE_CAPTION} mt-2`}>
-                Photographs courtesy of Shri Mataji Gaushala (matajigaushala.org).
-              </p>
             </MotionReveal>
 
             <MotionReveal variant="fromRight" delay={0.05} className="lg:col-span-6">
-              <p className={TYPE_EYEBROW}>Our Contribution</p>
-              <h2 id="contribution-heading" className={`${TYPE_H2} mt-4`}>
-                Supporting Shri Mataji Gaushala
+              <p className={TYPE_EYEBROW}>Gau Seva</p>
+              <h2 id="gau-seva-purpose-heading" className={`${TYPE_H2} mt-4`}>
+                Caring for Cows &amp; Calves with Dignity
               </h2>
 
               <div className={`${TYPE_BODY} mt-6 space-y-4`}>
                 <p>
-                  At Santosh Arora Trust, we believe that compassion extends to
-                  every living being. Our commitment to selfless service inspires
-                  us to support Shri Mataji Gaushala through{" "}
-                  <span className="font-[family-name:var(--font-hero-display)] text-xl font-semibold italic text-[#8a6720]">
-                    Financial Support
-                  </span>{" "}
-                  towards the welfare of cows and calves.
+                  At Santosh Arora Trust, we believe compassion belongs to every
+                  living being. Through Gau Seva, we dedicate support towards
+                  daily green fodder, clean drinking water, safe shelter, and
+                  gentle care for cows and calves.
                 </p>
                 <p>
-                  Through this contribution, we stand alongside the Gaushala in
-                  its mission to provide shelter, nourishment, protection and
-                  compassionate care to animals in need.
+                  Whether helping an injured animal receive timely medical
+                  attention or ensuring abandoned cattle have nourishment and
+                  peace, every act of seva is guided by quiet respect and
+                  responsibility.
                 </p>
-              </div>
-
-              <div className={`${GLASS_PANEL} ${TYPE_CAPTION} mt-6 p-4 text-[#334b6e]`}>
-                Shri Mataji Gaushala is an independent charitable institution
-                operated by {SHRI_MATAJI_GAUSHALA.parentTrust}. Santosh Arora
-                Trust provides financial support and does not own, operate, or
-                manage the Gaushala.
-              </div>
-
-              <div className="mt-8">
-                <a
-                  href={SHRI_MATAJI_GAUSHALA.officialWebsite}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group inline-flex items-center gap-2 border-b border-[#0d2140] pb-2 text-xs font-semibold uppercase tracking-[0.14em] text-[#0d2140] transition-colors hover:border-[#9e7b32] hover:text-[#9e7b32]"
-                >
-                  <span>Visit Official Gaushala Website</span>
-                  <ArrowUpRight
-                    className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                    aria-hidden="true"
-                  />
-                </a>
               </div>
             </MotionReveal>
           </div>
         </Container>
       </section>
 
-      {/* SECTION 03 — ABOUT SHRI MATAJI GAUSHALA */}
+      {/* SECTION 03 — CORE CARE PILLARS */}
       <section
-        aria-labelledby="about-gaushala-heading"
-        className="ambient-field border-b border-[#0d2140]/8 bg-gradient-to-b from-[#ffffff] to-[#f4f8fe] py-16 sm:py-20"
-      >
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute right-0 top-16 h-96 w-96 rounded-full bg-[#77a2e2]/18 blur-[120px]"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute bottom-10 left-10 h-64 w-64 rounded-full bg-[#e4c475]/16 blur-[100px]"
-        />
-
-        <Container size="wide" className="relative z-10">
-          <div className="grid items-start gap-12 lg:grid-cols-12 lg:gap-16">
-            <MotionReveal variant="fromLeft" className="lg:col-span-5">
-              <p className={TYPE_EYEBROW}>About Shri Mataji Gaushala</p>
-              <h2 id="about-gaushala-heading" className={`${TYPE_H2} mt-4`}>
-                A Sanctuary of Compassion
-              </h2>
-
-              <div className={`${TYPE_BODY} mt-6 space-y-4`}>
-                <p>
-                  Founded in {SHRI_MATAJI_GAUSHALA.foundedYear} in Barsana,
-                  Mathura, under the inspiration of{" "}
-                  <strong className="font-semibold text-[#0d2140]">
-                    {SHRI_MATAJI_GAUSHALA.founder}
-                  </strong>{" "}
-                  ({SHRI_MATAJI_GAUSHALA.parentTrust}), Shri Mataji Gaushala is a
-                  170-acre non-commercial refuge caring for rescued, abandoned,
-                  and injured indigenous cows.
-                </p>
-                <p>
-                  Its daily operations span fresh green fodder cultivation, a
-                  free veterinary hospital, round-the-clock rescue ambulances,
-                  orphaned calf care, and renewable biogas facilities.
-                </p>
-              </div>
-            </MotionReveal>
-
-            <MotionReveal variant="fromRight" delay={0.05} className="lg:col-span-7">
-              <AerialCampusViewer />
-            </MotionReveal>
-          </div>
-
-          <div className={`${GLASS_PANEL} mt-12 p-6 sm:p-8`}>
-            <div className="flex flex-wrap items-baseline justify-between gap-4 border-b border-[#0d2140]/10 pb-4">
-              <span className={TYPE_EYEBROW}>
-                Scale Reported by Shri Mataji Gaushala
-              </span>
-              <span className={TYPE_CAPTION}>
-                Source: matajigaushala.org · Attributed solely to Shri Mataji Gaushala
-              </span>
-            </div>
-
-            <div className="mt-6 grid divide-y divide-[#0d2140]/10 sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x">
-              {GAUSHALA_STATS.map((stat, idx) => (
-                <div
-                  key={stat.id}
-                  className={`py-4 lg:py-2 ${idx === 0 ? "lg:pr-6" : "lg:px-6"}`}
-                >
-                  <p className="font-serif text-3xl font-medium leading-[1.1] tracking-[-0.015em] text-[#0d2140] sm:text-4xl">
-                    <AnimatedStatCounter value={stat.value} suffix={stat.suffix} />
-                  </p>
-                  <p className="mt-2 text-xs font-medium uppercase leading-5 tracking-[0.14em] text-[#4a5e7a]">
-                    {stat.label}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </Container>
-      </section>
-
-      {/* SECTION 04 — THE GAUSHALA'S SERVICES */}
-      <section
+        id="care-pillars"
         aria-labelledby="services-heading"
-        className="ambient-field border-b border-[#0d2140]/8 bg-gradient-to-b from-[#f4f8fe] via-[#faf8f4] to-[#ffffff] py-16 sm:py-20"
+        className="ambient-field scroll-mt-24 border-b border-[#0d2140]/8 bg-gradient-to-b from-[#f4f8fe] via-[#faf8f4] to-[#ffffff] py-16 sm:py-20"
       >
         <div
           aria-hidden="true"
@@ -353,9 +221,7 @@ export default function GauSevaPage() {
         <Container size="wide" className="relative z-10">
           <div className="grid items-end gap-6 border-b border-[#0d2140]/10 pb-8 lg:grid-cols-12">
             <MotionReveal variant="fromLeft" className="lg:col-span-7">
-              <p className={TYPE_EYEBROW}>
-                Services Performed by Shri Mataji Gaushala
-              </p>
+              <p className={TYPE_EYEBROW}>Areas of Care</p>
               <h2 id="services-heading" className={`${TYPE_H2} mt-4`}>
                 Every Life Deserves Care.
               </h2>
@@ -363,14 +229,14 @@ export default function GauSevaPage() {
 
             <MotionReveal variant="fromRight" delay={0.05} className="lg:col-span-5">
               <p className={TYPE_SMALL}>
-                All rescue, shelter, nourishment, and veterinary services below
-                are carried out directly by Shri Mataji Gaushala in Barsana.
+                Six essential pillars guiding daily rescue, nourishment,
+                shelter, and veterinary care for cows and calves.
               </p>
             </MotionReveal>
           </div>
 
-          <div className="mt-10 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-            {GAUSHALA_SERVICES.map((item, idx) => (
+          <div className="mt-10 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
+            {GAU_SEVA_PILLARS.map((item, idx) => (
               <MotionReveal
                 key={item.id}
                 variant="rise"
@@ -383,7 +249,7 @@ export default function GauSevaPage() {
                       alt={item.imageAlt}
                       fill
                       quality={88}
-                      sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                       className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
                     />
                   </div>
@@ -404,7 +270,7 @@ export default function GauSevaPage() {
         </Container>
       </section>
 
-      {/* SECTION 05 — EMOTIONAL FEATURE */}
+      {/* SECTION 04 — EMOTIONAL SUNLIGHT FEATURE */}
       <section
         aria-label="Reflection on compassion towards all living beings"
         className="relative overflow-hidden bg-[#081529] py-20 text-white sm:py-24"
@@ -445,51 +311,15 @@ export default function GauSevaPage() {
                 living being.&rdquo;
               </blockquote>
               <p className="mx-auto mt-4 max-w-xl text-base leading-[1.75] text-white/84">
-                Our commitment to kindness extends beyond human welfare,
-                embracing the protection and care of voiceless animals.
+                Kindness extends beyond human welfare, embracing the protection
+                and care of voiceless animals.
               </p>
             </div>
           </MotionReveal>
         </Container>
       </section>
 
-      {/* SECTION 06 — PHOTO GALLERY */}
-      <section
-        id="gallery"
-        aria-labelledby="gau-seva-gallery-heading"
-        className="ambient-field scroll-mt-24 border-b border-[#0d2140]/8 bg-gradient-to-b from-[#ffffff] to-[#f4f8fe] py-16 sm:py-20"
-      >
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -right-24 top-12 h-80 w-80 rounded-full bg-[#77a2e2]/18 blur-[110px]"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute bottom-12 left-8 h-72 w-72 rounded-full bg-[#e4c475]/16 blur-[100px]"
-        />
-
-        <Container size="wide" className="relative z-10">
-          <div className="flex flex-col justify-between gap-4 pb-6 lg:flex-row lg:items-end">
-            <MotionReveal variant="fromLeft">
-              <p className={TYPE_EYEBROW}>Photography Archive</p>
-              <h2 id="gau-seva-gallery-heading" className={`${TYPE_H2} mt-4`}>
-                Glimpses of Gau Seva
-              </h2>
-            </MotionReveal>
-
-            <MotionReveal variant="fromRight" delay={0.05}>
-              <p className={`${TYPE_SMALL} max-w-sm`}>
-                Photographs courtesy of Shri Mataji Gaushala. Select any image
-                to open fullscreen.
-              </p>
-            </MotionReveal>
-          </div>
-
-          <GauSevaGallery />
-        </Container>
-      </section>
-
-      {/* SECTION 07 — CONTRIBUTION & TRANSPARENCY */}
+      {/* SECTION 05 — TRANSPARENCY & GOVERNANCE */}
       <section
         id="transparency"
         aria-labelledby="transparency-heading"
@@ -511,11 +341,11 @@ export default function GauSevaPage() {
 
               <MotionReveal variant="fromRight" delay={0.05} className="lg:col-span-7">
                 <p className={TYPE_BODY}>
-                  Santosh Arora Trust provides financial support to Shri Mataji
-                  Gaushala strictly under our registered Trust Deed, recorded in
-                  audited annual accounts (Clauses 10, 11 &amp; 13). Verified
-                  contribution dates, amounts, and receipts will be published
-                  here only once audited records are finalised.
+                  All Gau Seva activities and charitable support are governed by
+                  the registered Trust Deed of Santosh Arora Trust and recorded
+                  in annual audited accounts (Clauses 10, 11 &amp; 13). Verified
+                  contribution records will be published here strictly as
+                  audited accounts are finalised.
                 </p>
                 <div className="mt-6">
                   <Link
@@ -534,101 +364,7 @@ export default function GauSevaPage() {
         </Container>
       </section>
 
-      {/* SECTION 08 — VISIT THE GAUSHALA */}
-      <section
-        aria-labelledby="visit-gaushala-heading"
-        className="ambient-field border-b border-[#0d2140]/8 bg-gradient-to-b from-[#ffffff] to-[#f3f7fd] py-16 sm:py-20"
-      >
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute left-1/3 top-12 h-72 w-72 rounded-full bg-[#77a2e2]/16 blur-[110px]"
-        />
-
-        <Container size="wide" className="relative z-10">
-          <div className="grid items-stretch gap-8 lg:grid-cols-12 lg:gap-10">
-            <MotionReveal
-              variant="fromLeft"
-              className={`${GLASS_PANEL} flex flex-col justify-between p-6 sm:p-8 lg:col-span-5`}
-            >
-              <div>
-                <p className={TYPE_EYEBROW}>Location &amp; Contact</p>
-                <h2 id="visit-gaushala-heading" className={`${TYPE_H2} mt-4`}>
-                  Visit the Gaushala
-                </h2>
-
-                <dl className="mt-6 space-y-4 border-t border-[#0d2140]/10 pt-6 text-sm leading-[1.6] text-[#243b5e]">
-                  <div className="flex items-start gap-4">
-                    <MapPin className="mt-1 h-4 w-4 shrink-0 text-[#9e7b32]" aria-hidden="true" />
-                    <dd>{SHRI_MATAJI_GAUSHALA.addressLines.join(", ")}</dd>
-                  </div>
-                  <div className="flex items-start gap-4">
-                    <Phone className="mt-1 h-4 w-4 shrink-0 text-[#9e7b32]" aria-hidden="true" />
-                    <dd className="flex flex-wrap gap-x-4 gap-y-2">
-                      {SHRI_MATAJI_GAUSHALA.phones.map((phone) => (
-                        <a
-                          key={phone}
-                          href={`tel:${phone.replace(/\s+/g, "")}`}
-                          className="text-[#0d2140] transition-colors hover:text-[#184385]"
-                        >
-                          {phone}
-                        </a>
-                      ))}
-                    </dd>
-                  </div>
-                  <div className="flex items-start gap-4">
-                    <Mail className="mt-1 h-4 w-4 shrink-0 text-[#9e7b32]" aria-hidden="true" />
-                    <dd>
-                      <a
-                        href={`mailto:${SHRI_MATAJI_GAUSHALA.email}`}
-                        className="text-[#0d2140] underline decoration-[#0d2140]/30 underline-offset-4 transition-colors hover:text-[#184385]"
-                      >
-                        {SHRI_MATAJI_GAUSHALA.email}
-                      </a>
-                    </dd>
-                  </div>
-                </dl>
-              </div>
-
-              <div className="mt-8 flex flex-wrap items-center gap-6">
-                <a
-                  href={SHRI_MATAJI_GAUSHALA.googleMapsQueryUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex h-10 items-center gap-2 rounded-full bg-[#0d2140] px-6 text-xs font-semibold uppercase tracking-[0.14em] text-white transition-colors hover:bg-[#184385]"
-                >
-                  <span>Get Directions</span>
-                  <ArrowUpRight className="h-4 w-4 text-[#e8ca7e]" aria-hidden="true" />
-                </a>
-                <a
-                  href={SHRI_MATAJI_GAUSHALA.officialWebsite}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="border-b border-[#0d2140]/35 pb-2 text-xs font-semibold uppercase tracking-[0.14em] text-[#0d2140] transition-colors hover:border-[#9e7b32] hover:text-[#9e7b32]"
-                >
-                  matajigaushala.org
-                </a>
-              </div>
-            </MotionReveal>
-
-            <MotionReveal variant="fromRight" delay={0.05} className="lg:col-span-7">
-              <div className={`${GLASS_PANEL} h-full p-2`}>
-                <div className="h-full min-h-[288px] overflow-hidden rounded-lg bg-[#eef4fc] lg:min-h-[336px]">
-                  <iframe
-                    title="Google Maps location of Shri Mataji Gaushala, Barsana, Mathura, Uttar Pradesh"
-                    src={SHRI_MATAJI_GAUSHALA.googleMapsEmbedUrl}
-                    loading="lazy"
-                    referrerPolicy="no-referrer-when-downgrade"
-                    className="h-full min-h-[288px] w-full border-0 lg:min-h-[336px]"
-                    allowFullScreen
-                  />
-                </div>
-              </div>
-            </MotionReveal>
-          </div>
-        </Container>
-      </section>
-
-      {/* SECTION 09 — CLOSING CTA */}
+      {/* SECTION 06 — CLOSING CTA */}
       <section
         aria-labelledby="gau-seva-cta-heading"
         className="ambient-field relative overflow-hidden bg-gradient-to-br from-[#0b1c36] via-[#133262] to-[#1d4685] py-16 text-white sm:py-20"
@@ -652,9 +388,9 @@ export default function GauSevaPage() {
                 Together, We Can Make a Difference.
               </h2>
               <p className="mx-auto mt-4 max-w-xl text-base leading-[1.75] text-white/82">
-                Every act of kindness contributes to a more compassionate world.
-                Discover how Santosh Arora Trust supports initiatives dedicated
-                to care, dignity and welfare.
+                Every act of kindness helps build a gentler world. Explore how
+                Santosh Arora Trust supports care, dignity, and welfare across
+                our communities.
               </p>
               <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
                 <Link

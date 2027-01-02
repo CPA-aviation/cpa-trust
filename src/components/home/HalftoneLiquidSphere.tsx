@@ -174,11 +174,11 @@ export function HalftoneLiquidSphere({ className = "" }: { className?: string })
 
     const metrics = () => {
       const mobile = width < 768;
-      const cx = mobile ? width * 0.52 : width * 0.5;
-      const cy = mobile ? height * 0.35 : height * 0.5;
+      const cx = mobile ? width * 0.5 : width * 0.42;
+      const cy = mobile ? height * 0.36 : height * 0.48;
       const radius = mobile
-        ? Math.min(width * 0.44, height * 0.3, 210)
-        : Math.min(width * 0.26, height * 0.43, 360);
+        ? Math.min(width * 0.4, height * 0.28, 195)
+        : Math.min(width * 0.22, height * 0.38, 300);
       return { cx, cy, radius, mobile };
     };
 

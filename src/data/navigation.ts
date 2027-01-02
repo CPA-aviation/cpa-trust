@@ -33,7 +33,7 @@ export const SITE_ROUTES: readonly NavItem[] = [
       {
         label: "Gau Seva",
         href: "/gau-seva",
-        description: "Financial support for Shri Mataji Gaushala, Barsana.",
+        description: "Care, nourishment, shelter, and protection for cows and calves.",
       },
       {
         label: "Flood Relief",
